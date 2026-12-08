@@ -21,6 +21,7 @@ from app.core.config import settings
 from app.core.logger import app_logger
 from app.models.user import User
 from app.dependencies.auth import get_current_user
+from app.services import get_image_service
 
 router = APIRouter(prefix="/workflow", tags=["Workflow"])
 
@@ -37,6 +38,7 @@ class NodeMetricInfo(BaseModel):
     start_time: str = Field(default="", description="开始时间")
     end_time: str = Field(default="", description="结束时间")
     model: str = Field(default="", description="使用的模型")
+    image_count: int = Field(default=0, description="生成的图片数量（仅生成配图节点）")
 
 
 class StartWorkflowRequest(BaseModel):
@@ -108,6 +110,23 @@ class ThreadListResponse(BaseModel):
     """线程列表响应"""
     threads: List[ThreadInfo] = Field(default=[], description="线程列表")
     total: int = Field(default=0, description="总数")
+
+
+class RegenerateImageRequest(BaseModel):
+    """单张配图补生成/重画请求"""
+    index: int = Field(..., ge=0, le=10, description="配图槽位索引（从 0 开始）")
+    prompt: Optional[str] = Field(default=None, description="可选视觉描述，不传则使用对应 visual_points")
+    optimize_for_xhs: bool = Field(default=True, description="是否优化为小红书风格")
+
+
+class RegenerateImageResponse(BaseModel):
+    """单张配图补生成/重画响应"""
+    url: Optional[str] = Field(default=None, description="新生成的图片路径")
+    index: int = Field(..., description="配图槽位索引")
+    image_urls: List[str] = Field(default=[], description="更新后的完整配图列表")
+    error: str = Field(default="", description="更新后的状态提示")
+    node_metrics: List[NodeMetricInfo] = Field(default=[], description="更新后的节点执行指标")
+    success: bool = Field(..., description="是否生成成功")
 
 
 # ============== 辅助函数 ==============
@@ -391,6 +410,7 @@ async def resume_workflow(
                 "article_content": updated_state.values.get("article_content", ""),
                 "visual_points": updated_state.values.get("visual_points", []),
                 "image_urls": updated_state.values.get("image_urls", []),
+                "error": updated_state.values.get("error", ""),
             }
             # 记录工作流完成
             app_logger.workflow_completed(thread_id=thread_id)
@@ -605,6 +625,112 @@ async def delete_thread(
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"删除线程失败: {str(e)}"
+        )
+
+
+@router.post("/threads/{thread_id}/regenerate-image", response_model=RegenerateImageResponse)
+async def regenerate_thread_image(
+    thread_id: str,
+    request: RegenerateImageRequest,
+    current_user: User = Depends(get_current_user)
+) -> RegenerateImageResponse:
+    """
+    为指定工作流的单个配图槽位补生成或重画图片，并持久化回检查点状态。
+    """
+    try:
+        if not thread_id.startswith(str(current_user.id)):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="无权访问此工作流"
+            )
+
+        graph = await get_graph()
+        config = {"configurable": {"thread_id": thread_id}}
+        state_snapshot = await graph.aget_state(config)
+
+        if state_snapshot is None or not state_snapshot.values:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f"未找到工作流: {thread_id}"
+            )
+
+        values = dict(state_snapshot.values)
+        visual_points = list(values.get("visual_points") or [])
+        existing_urls = list(values.get("image_urls") or [])
+        existing_metrics = [dict(m) for m in (values.get("node_metrics") or [])]
+
+        target_prompt = (request.prompt or "").strip()
+        if not target_prompt and request.index < len(visual_points):
+            target_prompt = visual_points[request.index]
+
+        if not target_prompt:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="缺少该槽位对应的视觉描述文案"
+            )
+
+        image_service = get_image_service()
+        new_url = await image_service.generate_single_image(
+            prompt=target_prompt,
+            optimize_for_xhs=request.optimize_for_xhs,
+        )
+
+        if not new_url:
+            return RegenerateImageResponse(
+                url=None,
+                index=request.index,
+                image_urls=existing_urls,
+                error=values.get("error", ""),
+                node_metrics=existing_metrics,
+                success=False,
+            )
+
+        slot_count = max(len(existing_urls), len(visual_points), request.index + 1)
+        updated_urls = [
+            existing_urls[i] if i < len(existing_urls) else ""
+            for i in range(slot_count)
+        ]
+        updated_urls[request.index] = new_url
+
+        success_count = sum(1 for u in updated_urls if u)
+        expected_count = max(len(visual_points), slot_count)
+        new_error = (
+            ""
+            if success_count >= expected_count
+            else f"部分配图生成失败 ({success_count}/{expected_count} 成功)，可点击对应分镜重新生成"
+        )
+
+        # 同步更新最近一次 generate_images 指标的 image_count
+        for metric in reversed(existing_metrics):
+            if metric.get("node_name") == "generate_images":
+                metric["image_count"] = success_count
+                break
+
+        await graph.aupdate_state(
+            config,
+            {
+                "image_urls": updated_urls,
+                "error": new_error,
+                "node_metrics": existing_metrics,
+            },
+            as_node="generate_images",
+        )
+
+        return RegenerateImageResponse(
+            url=new_url,
+            index=request.index,
+            image_urls=updated_urls,
+            error=new_error,
+            node_metrics=existing_metrics,
+            success=True,
+        )
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"补生成配图失败: {str(e)}"
         )
 
 

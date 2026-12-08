@@ -64,6 +64,22 @@ def add_service_info(logger: logging.Logger, method_name: str, event_dict: dict)
 
 # ============== Logger Setup ==============
 
+def _console_colors_enabled() -> bool:
+    """
+    是否启用控制台彩色输出。
+
+    Windows 下 structlog 的 ConsoleRenderer(colors=True) 依赖 colorama，
+    未安装时会直接抛 SystemError，这里做降级处理。
+    """
+    if os.name != "nt":
+        return True
+    try:
+        import colorama  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
 def setup_logging(
     log_level: str = "INFO",
     log_target: str = "file",
@@ -144,8 +160,8 @@ def setup_logging(
     
     # 根据是否输出到控制台选择不同的渲染器
     if console_output and not json_logs:
-        # 开发模式：控制台彩色输出
-        renderer = structlog.dev.ConsoleRenderer(colors=True)
+        # 开发模式：控制台彩色输出（Windows 无 colorama 时自动降级）
+        renderer = structlog.dev.ConsoleRenderer(colors=_console_colors_enabled())
     else:
         # 生产模式：JSON 输出
         renderer = structlog.processors.JSONRenderer(ensure_ascii=False)
@@ -184,7 +200,7 @@ def setup_logging(
         foreign_pre_chain=shared_processors,
         processors=[
             structlog.stdlib.ProcessorFormatter.remove_processors_meta,
-            structlog.dev.ConsoleRenderer(colors=True),
+            structlog.dev.ConsoleRenderer(colors=_console_colors_enabled()),
         ],
     )
     

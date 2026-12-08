@@ -1,6 +1,6 @@
 """
 图片生成测试接口
-使用 Gemini 3 Pro Image Preview 生成小红书风格配图
+使用阿里云百炼千问 Qwen-Image 生成小红书风格配图
 """
 from typing import Optional
 from fastapi import APIRouter, HTTPException, status

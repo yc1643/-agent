@@ -2,7 +2,7 @@ import axios from 'axios'
 
 const api = axios.create({
   baseURL: '/api/v1',
-  timeout: 120000 // 2分钟超时，因为 AI 生成需要时间
+  timeout: 600000 // 10分钟超时：AI 写作 + 3 张配图串行可能耗时数分钟
 })
 
 // ============== 认证相关 ==============
@@ -136,6 +136,34 @@ export async function deleteThread(threadId) {
   return res.data
 }
 
+// 为指定槽位补生成或重画单张配图（优先写入工作流状态，若旧后端未重启则降级调用 /image/generate）
+export async function regenerateWorkflowImage(threadId, index, prompt) {
+  if (threadId) {
+    try {
+      const res = await api.post(`/workflow/threads/${threadId}/regenerate-image`, {
+        index,
+        prompt,
+        optimize_for_xhs: true
+      })
+      return { ...res.data, persisted: true }
+    } catch (error) {
+      if (error.response?.status !== 404) {
+        throw error
+      }
+    }
+  }
+  const fallbackRes = await api.post('/image/generate', {
+    prompt,
+    optimize_for_xhs: true
+  })
+  return {
+    url: fallbackRes.data.url,
+    index,
+    success: fallbackRes.data.success,
+    persisted: false
+  }
+}
+
 // ============== 流式 API（仅用于文章生成场景） ==============
 // 选题阶段和审核通过请使用普通接口 startWorkflow / approveArticle
 
@@ -229,6 +257,7 @@ export async function streamApproveArticle(threadId, callbacks, streamMode = 'up
         article_content: data.result?.article_content || '',
         visual_points: data.result?.visual_points || [],
         image_urls: data.result?.image_urls || [],
+        error: data.result?.error || '',
         node_metrics: data.node_metrics
       }
     })
@@ -250,6 +279,11 @@ export async function streamApproveArticle(threadId, callbacks, streamMode = 'up
  * @param {Function} callbacks.onError - 错误事件 (message)
  */
 async function handleSSEStream(response, callbacks) {
+  if (response.status === 401) {
+    removeToken()
+    window.dispatchEvent(new CustomEvent('auth:logout'))
+    throw new Error('登录已过期，请重新登录')
+  }
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`)
   }
