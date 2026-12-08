@@ -30,6 +30,8 @@ class NodeMetricsTracker:
         self.end_time: Optional[datetime] = None
         self.duration_ms: float = 0.0
         self.llm_usage: Optional[LLMUsage] = None
+        # 非 LLM 节点的附加指标（如图片生成张数）
+        self.extra_metrics: Dict[str, Any] = {}
     
     def start(self):
         """记录开始时间"""
@@ -45,6 +47,10 @@ class NodeMetricsTracker:
     def set_llm_usage(self, usage: LLMUsage):
         """设置 LLM 使用信息"""
         self.llm_usage = usage
+
+    def add_extra(self, key: str, value: Any):
+        """记录非 LLM 的附加指标，例如图片生成张数"""
+        self.extra_metrics[key] = value
     
     def to_dict(self) -> Dict[str, Any]:
         """转换为字典格式"""
@@ -69,7 +75,10 @@ class NodeMetricsTracker:
                 "total_tokens": 0,
                 "model": "",
             })
-        
+
+        # 合并附加指标（如图片生成张数）
+        result.update(self.extra_metrics)
+
         return result
 
 

@@ -30,6 +30,7 @@ class NodeMetric(TypedDict, total=False):
     start_time: str
     end_time: str
     model: str
+    image_count: int
 
 
 class AgentState(TypedDict, total=False):

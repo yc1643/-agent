@@ -86,29 +86,37 @@ async def generate_images_node(state: AgentState) -> Dict[str, Any]:
     
     with MetricsContext("generate_images") as tracker:
         try:
-            # 获取图片服务
+            # 获取图片服务（保留槽位一一对应，失败槽位用 "" 占位避免图文错位）
             image_service = get_image_service()
-            image_urls = await image_service.generate_images(visual_points)
-            
+            image_urls = await image_service.generate_images(
+                visual_points,
+                keep_slots=True,
+            )
+            success_count = sum(1 for url in image_urls if url)
+
             # 即使部分图片生成失败，也标记为完成
-            if len(image_urls) < len(visual_points):
-                error_msg = f"部分配图生成失败 ({len(image_urls)}/{len(visual_points)} 成功)"
+            if success_count < len(visual_points):
+                error_msg = f"部分配图生成失败 ({success_count}/{len(visual_points)} 成功)，可点击对应分镜重新生成"
             else:
                 error_msg = ""
-            
+
             result = {
                 "image_urls": image_urls,
                 "status": "completed",
                 "error": error_msg,
             }
-            
+
         except Exception as e:
             # 即使全部失败，也标记为完成（不阻塞工作流）
             result = {
-                "image_urls": [],
+                "image_urls": ["" for _ in visual_points],
                 "status": "completed",
                 "error": f"配图生成失败: {str(e)[:100]}",
             }
+            success_count = 0
+
+        # 图片模型不计 token，记录实际生成成功张数供前端展示
+        tracker.add_extra("image_count", success_count)
     
     # 在 with 块结束后（tracker.stop() 已被调用），再获取指标
     result["node_metrics"] = merge_metrics(existing_metrics, tracker.to_dict())
