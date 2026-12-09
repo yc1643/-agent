@@ -2,12 +2,11 @@
   <section class="stage-card surface-card animate-in">
     <header class="stage-header">
       <div>
-        <div class="stage-kicker">STEP 02 · 爆款选题筛选</div>
         <h2 class="stage-title">
-          {{ loading && topics.length === 0 ? '正在策划高互动爆款选题...' : '挑选一个最打动你的笔记选题' }}
+          {{ loading && topics.length === 0 ? '正在整理候选标题...' : '选择一个合适的笔记标题' }}
         </h2>
         <p class="stage-desc">
-          单击选中候选标题，双击可直接进入 AI 流式撰稿阶段
+          单击选中候选标题，双击可直接进入正文撰写
         </p>
       </div>
       <div v-if="topics.length > 0" class="count-pill tabular-nums">
@@ -19,7 +18,7 @@
     <div v-if="loading && streamingText" class="streaming-box">
       <div class="streaming-badge">
         <span class="pulse-dot"></span>
-        <span>AI 正在实时构思选题...</span>
+        <span>正在整理候选标题...</span>
       </div>
       <div class="streaming-pre">
         {{ streamingText }}<span class="typing-cursor"></span>
@@ -37,7 +36,7 @@
       </div>
       <div class="loading-hint">
         <span class="spinner spinner-sm"></span>
-        <span>正在结合小红书爆款公式分析「{{ topicDirection }}」...</span>
+        <span>正在围绕「{{ topicDirection }}」整理候选标题...</span>
       </div>
     </div>
 
@@ -60,7 +59,7 @@
           <div class="option-title">{{ topic }}</div>
           <div class="option-meta">
             <span class="meta-chip tabular-nums" :class="{ ideal: topicLength(topic) <= 20 }">
-              {{ topicLength(topic) }} 字{{ topicLength(topic) <= 20 ? ' · 黄金标题长度' : '' }}
+              {{ topicLength(topic) }} 字{{ topicLength(topic) <= 20 ? ' · 长度适中' : '' }}
             </span>
           </div>
         </div>
@@ -87,8 +86,7 @@
         :disabled="!selectedTopic || loading"
         @click="$emit('confirm')"
       >
-        <Icon name="sparkles" :size="16" />
-        <span>确认选题 · 开始流式撰稿</span>
+        <span>确认标题，开始撰稿</span>
         <Icon name="arrow-right" :size="15" />
       </button>
     </footer>
@@ -296,25 +294,23 @@ function handleDoubleClick(topic) {
 
 .topic-option:hover {
   border-color: var(--brand-border);
-  background: #fffafa;
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-xs);
+  background: #fffbfc;
 }
 
 .topic-option.selected {
-  border-color: var(--brand);
-  background: var(--brand-soft);
-  box-shadow: 0 4px 16px rgba(255, 36, 66, 0.1);
+  border-color: var(--obsidian);
+  background: var(--bg-surface-warm);
+  box-shadow: var(--shadow-sm);
 }
 
 .option-index {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   background: var(--bg-muted);
   color: var(--ink-secondary);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -323,8 +319,8 @@ function handleDoubleClick(topic) {
 }
 
 .topic-option.selected .option-index {
-  background: var(--brand);
-  color: #ffffff;
+  background: var(--obsidian);
+  color: var(--obsidian-ink);
 }
 
 .option-body {

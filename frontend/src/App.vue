@@ -49,33 +49,31 @@
         </div>
 
         <div class="topbar-right">
-          <!-- Compact Live Telemetry Summary Pill -->
+          <!-- Discreet Creation Summary Button -->
           <button
-            v-if="nodeMetrics.length > 0 || streamLogs.length > 0 || threadId"
+            v-if="nodeMetrics.length > 0 || threadId"
             type="button"
             class="telemetry-pill"
             :class="{ active: inspectorOpen }"
-            title="切换右侧执行监控与流式日志面板"
+            title="查看创作概况与耗时统计"
             @click="toggleInspector()"
           >
             <span v-if="loading" class="pill-live-dot"></span>
-            <Icon v-else name="activity" :size="14" class="pill-icon" />
+            <Icon v-else name="clock" :size="14" class="pill-icon" />
 
             <template v-if="nodeMetrics.length > 0">
-              <span class="pill-metric tabular-nums">{{ totalDuration }}</span>
+              <span class="pill-metric tabular-nums">耗时 {{ totalDuration }}</span>
               <span class="pill-sep">·</span>
-              <span class="pill-metric tabular-nums">{{ totalTokens.toLocaleString() }} tok</span>
-              <span class="pill-sep">·</span>
-              <span class="pill-metric tabular-nums">{{ nodeMetrics.length }} 节点</span>
+              <span class="pill-metric">创作概况</span>
             </template>
-            <span v-else class="pill-metric">监控面板</span>
+            <span v-else class="pill-metric">创作概况</span>
           </button>
 
           <button
             type="button"
             class="inspector-toggle-btn"
             :class="{ active: inspectorOpen }"
-            :title="inspectorOpen ? '收起监控面板' : '展开监控面板'"
+            :title="inspectorOpen ? '收起创作概况' : '展开创作概况'"
             @click="toggleInspector()"
           >
             <Icon name="panel-right" :size="17" />
@@ -191,7 +189,7 @@
     <ConfirmModal
       :visible="!!pendingDeleteThread"
       title="删除历史创作记录？"
-      :description="`确定要删除「${pendingDeleteThread?.topic_direction || '未命名主题'}」吗？删除后该线程的工作流状态与图文记录将无法恢复。`"
+      :description="`确定要删除「${pendingDeleteThread?.topic_direction || '未命名主题'}」吗？删除后这篇笔记的文案与配图记录将无法恢复。`"
       @cancel="pendingDeleteThread = null"
       @confirm="confirmDeleteThread"
     />
@@ -325,9 +323,7 @@ function closeDrawers() {
 }
 
 function maybeAutoOpenInspector() {
-  if (!userDismissedInspector.value && viewportWidth.value >= 1220) {
-    inspectorOpen.value = true
-  }
+  // 面向客户保持主画布整洁专注，右侧「创作概况」仅在主动点击时展开
 }
 
 onMounted(() => {
@@ -433,9 +429,9 @@ const totalTokens = computed(() => {
 })
 
 function formatDuration(ms) {
-  if (!ms) return '0ms'
-  if (ms < 1000) return `${Math.round(ms)}ms`
-  return `${(ms / 1000).toFixed(2)}s`
+  if (!ms) return '0s'
+  if (ms < 1000) return '< 1s'
+  return `${(ms / 1000).toFixed(1)}s`
 }
 
 function showMessage(msg, type = 'info') {
@@ -536,7 +532,7 @@ async function handleStart() {
         }
         streamingTopicsText.value = ''
         loading.value = false
-        showMessage('爆款选题已生成，请选择一个继续创作', 'success')
+        showMessage('候选标题已生成，请选择一条继续创作', 'success')
         fetchThreadList()
         maybeAutoOpenInspector()
       },
@@ -598,7 +594,7 @@ async function handleSelectTopic() {
           nodeMetrics.value = normalizeMetrics(data.values.node_metrics)
         }
         loading.value = false
-        showMessage('文章草稿已生成，请审校', 'success')
+        showMessage('笔记初稿已生成，请审阅定稿', 'success')
         fetchThreadList()
       },
       onError: (errorMsg) => {
@@ -715,7 +711,7 @@ async function handleReject() {
           nodeMetrics.value = normalizeMetrics(data.values.node_metrics)
         }
         loading.value = false
-        showMessage('文章已按意见重写，请重新审校', 'info')
+        showMessage('笔记已按建议重新润色，请再次审阅', 'info')
       },
       onError: (errorMsg) => {
         addStreamLog('error', { message: errorMsg }, 'reject')
@@ -860,7 +856,7 @@ async function handleRegenerateImage({ index, prompt }) {
       }
 
       showMessage(
-        `${index === 0 ? '封面图' : `配图 ${index + 1}`}已生成${res.persisted ? '并保存' : '（重启后端后可持久化保存）'}`,
+        `${index === 0 ? '封面图' : `配图 ${index + 1}`}已生成`,
         'success'
       )
     } else {
@@ -921,8 +917,8 @@ async function confirmDeleteThread() {
 .studio-topbar {
   height: var(--topbar-height);
   padding: 0 24px;
-  background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
@@ -966,31 +962,26 @@ async function confirmDeleteThread() {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
+  padding: 6px 11px;
+  border-radius: 7px;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-surface-warm);
+  background: var(--bg-surface);
   color: var(--ink-secondary);
-  font-size: 12px;
-  font-weight: 550;
+  font-size: 12.5px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.telemetry-pill:hover {
-  border-color: var(--telemetry-border);
-  background: var(--telemetry-soft);
-  color: var(--telemetry);
-}
-
+.telemetry-pill:hover,
 .telemetry-pill.active {
-  border-color: var(--telemetry-border);
-  background: var(--telemetry-soft);
-  color: var(--telemetry);
+  border-color: var(--border-strong);
+  background: var(--bg-muted);
+  color: var(--ink-primary);
 }
 
 .pill-icon {
-  color: var(--telemetry);
+  color: var(--ink-muted);
 }
 
 .pill-live-dot {
@@ -1006,9 +997,9 @@ async function confirmDeleteThread() {
 }
 
 .inspector-toggle-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   color: var(--ink-secondary);
@@ -1016,14 +1007,14 @@ async function confirmDeleteThread() {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .inspector-toggle-btn:hover,
 .inspector-toggle-btn.active {
-  border-color: var(--telemetry-border);
-  background: var(--telemetry-soft);
-  color: var(--telemetry);
+  border-color: var(--border-strong);
+  background: var(--bg-muted);
+  color: var(--ink-primary);
 }
 
 /* Main Scroll Canvas */
@@ -1073,10 +1064,10 @@ async function confirmDeleteThread() {
 }
 
 .ctx-tag {
-  font-size: 12.5px;
-  font-weight: 650;
-  color: var(--brand);
-  background: var(--brand-soft);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--obsidian-ink);
+  background: var(--obsidian);
   padding: 2px 10px;
   border-radius: var(--radius-pill);
 }

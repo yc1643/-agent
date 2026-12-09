@@ -1,94 +1,95 @@
 <template>
   <div class="auth-shell">
-    <!-- Left Editorial Showcase -->
-    <section class="auth-showcase">
-      <div class="showcase-glow showcase-glow-1"></div>
-      <div class="showcase-glow showcase-glow-2"></div>
+    <!-- Left Dark Luxury Editorial Gallery -->
+    <section class="auth-gallery">
+      <div class="gallery-grain" aria-hidden="true"></div>
+      <div class="gallery-inner">
+        <header class="brand-bar">
+          <span class="brand-mark">红</span>
+          <span class="brand-name">红书智创</span>
+          <span class="brand-sep"></span>
+          <span class="brand-caption">内容创作工坊</span>
+        </header>
 
-      <div class="showcase-inner">
-        <div class="brand-pill">
-          <span class="brand-mark">
-            <Icon name="sparkles" :size="15" />
-          </span>
-          <span class="brand-label">红书智创 · LangGraph Studio</span>
+        <div class="gallery-headline-block">
+          <h1 class="gallery-title">
+            好内容，<br />
+            值得更优雅的表达
+          </h1>
+          <p class="gallery-subtitle">
+            从选题策划、正文润色到 3:4 竖版氛围配图，为品牌与创作者打造的静谧创作空间。
+          </p>
         </div>
 
-        <h1 class="showcase-title">
-          从一句灵感开始<br />
-          <span class="title-accent">全流程智造</span>小红书爆款图文
-        </h1>
-
-        <p class="showcase-desc">
-          融合 LangGraph 多节点编排与人工审校，流式产出高互动笔记与 3:4 氛围配图，实时追踪每一步节点耗时与 Token 消耗。
-        </p>
-
-        <!-- Tactile Preview Mockup -->
-        <div class="preview-board">
-          <div class="preview-note">
-            <div class="preview-cover">
-              <div class="cover-badge">3:4 封面图</div>
-              <div class="cover-art">
-                <div class="art-sun"></div>
-                <div class="art-card-lines">
-                  <span></span>
-                  <span></span>
-                </div>
+        <!-- Staggered Editorial Print Cards (Real 3:4 Photography) -->
+        <div class="editorial-stage">
+          <!-- Back Secondary Editorial Card -->
+          <figure class="editorial-card card-back">
+            <div class="card-photo">
+              <img src="/showcase/editorial-2.jpg" alt="晨间生活美学笔记配图" />
+            </div>
+            <figcaption class="card-meta">
+              <div class="card-title">独居早晨｜把日常过成喜欢的小杂志</div>
+              <div class="card-foot">
+                <span>#生活美学</span>
+                <span class="card-likes"><Icon name="heart" :size="11" /> 2.4k</span>
               </div>
-            </div>
-            <div class="preview-meta">
-              <div class="preview-kicker">AI 爆款选题已命中</div>
-              <div class="preview-headline">打工人效率翻倍！3个AI工作流让我每天早下班✨</div>
-              <div class="preview-tags">
-                <span>#效率神器</span>
-                <span>#AI工具</span>
-                <span>#打工人必备</span>
-              </div>
-              <div class="preview-stats">
-                <span class="stat-chip"><Icon name="clock" :size="12" /> 12.6s</span>
-                <span class="stat-chip"><Icon name="zap" :size="12" /> 2,418 tokens</span>
-                <span class="stat-chip"><Icon name="image" :size="12" /> 3 张配图</span>
-              </div>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
 
-          <div class="pipeline-strip">
-            <div class="pipe-node done">
-              <span class="pipe-dot"></span>
-              <span>选题规划</span>
+          <!-- Front Primary Editorial Card -->
+          <figure class="editorial-card card-front">
+            <div class="card-photo">
+              <img src="/showcase/editorial-1.jpg" alt="极简护肤笔记封面配图" />
+              <span class="photo-tag">3:4 封面</span>
             </div>
-            <span class="pipe-arrow">→</span>
-            <div class="pipe-node done">
-              <span class="pipe-dot"></span>
-              <span>流式撰稿</span>
-            </div>
-            <span class="pipe-arrow">→</span>
-            <div class="pipe-node active">
-              <span class="pipe-dot"></span>
-              <span>人工审校</span>
-            </div>
-            <span class="pipe-arrow">→</span>
-            <div class="pipe-node">
-              <span class="pipe-dot"></span>
-              <span>视觉配图</span>
-            </div>
-          </div>
+            <figcaption class="card-meta">
+              <div class="card-title">秋季极简护肤｜精简到 3 步后，换季皮肤稳了好多</div>
+              <div class="card-foot">
+                <span>#极简护肤</span>
+                <span class="card-likes"><Icon name="heart" :size="11" /> 3.6k</span>
+              </div>
+            </figcaption>
+          </figure>
         </div>
+
+        <footer class="gallery-pillars">
+          <div class="pillar">
+            <span class="pillar-num tabular-nums">01</span>
+            <div>
+              <strong>选题策划</strong>
+              <span>多组高点击备选标题</span>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num tabular-nums">02</span>
+            <div>
+              <strong>深度成稿</strong>
+              <span>自然口语与清晰排版</span>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num tabular-nums">03</span>
+            <div>
+              <strong>竖版视觉</strong>
+              <span>定制 3:4 氛围感配图</span>
+            </div>
+          </div>
+        </footer>
       </div>
     </section>
 
-    <!-- Right Auth Form Panel -->
-    <section class="auth-form-pane">
-      <div class="auth-card animate-in">
+    <!-- Right Pure Porcelain Sign-In Pane -->
+    <section class="auth-pane">
+      <div class="auth-box">
         <div class="mobile-brand">
-          <span class="brand-mark">
-            <Icon name="sparkles" :size="15" />
-          </span>
-          <span>红书智创 · AI 内容运营助手</span>
+          <span class="brand-mark">红</span>
+          <span class="mobile-brand-name">红书智创</span>
         </div>
 
         <div class="auth-heading">
-          <h2>{{ isLoginMode ? '欢迎回来' : '创建创作账号' }}</h2>
-          <p>{{ isLoginMode ? '登录你的专属内容创作工作台' : '注册后即可保存所有历史创作记录与图文资产' }}</p>
+          <h2>{{ isLoginMode ? '欢迎回来' : '创建账号' }}</h2>
+          <p>{{ isLoginMode ? '登录红书智创，进入你的专属内容工作台' : '注册后即可云端保存全部笔记草稿与高清配图' }}</p>
         </div>
 
         <div class="mode-switch" role="tablist">
@@ -121,7 +122,7 @@
               id="auth-username"
               v-model.trim="username"
               type="text"
-              class="field-input"
+              class="field-input auth-input"
               placeholder="请输入用户名（至少 3 个字符）"
               required
               minlength="3"
@@ -136,7 +137,7 @@
                 id="auth-password"
                 v-model="password"
                 :type="showPassword ? 'text' : 'password'"
-                class="field-input password-input"
+                class="field-input auth-input password-input"
                 placeholder="请输入密码（至少 6 个字符）"
                 required
                 minlength="6"
@@ -154,24 +155,23 @@
           </div>
 
           <div v-if="error" class="auth-error-box">
-            <Icon name="alert" :size="16" />
+            <Icon name="alert" :size="15" />
             <span>{{ error }}</span>
           </div>
 
           <button
             type="submit"
-            class="btn btn-primary btn-lg submit-btn"
+            class="btn btn-primary submit-btn"
             :disabled="loading"
           >
             <span v-if="loading" class="spinner spinner-sm btn-spinner"></span>
-            <span>{{ loading ? '正在进入工作台...' : (isLoginMode ? '进入创作工作台' : '注册并进入') }}</span>
-            <Icon v-if="!loading" name="arrow-right" :size="16" />
+            <span>{{ loading ? '正在进入工作台...' : (isLoginMode ? '登录并进入工作台' : '注册并进入工作台') }}</span>
+            <Icon v-if="!loading" name="arrow-right" :size="15" />
           </button>
         </form>
 
         <div class="auth-footnote">
-          <Icon name="cpu" :size="14" />
-          <span>LangGraph · 火山引擎 Doubao · 千问 Image</span>
+          红书智创 · 品牌与内容团队的小红书创作空间
         </div>
       </div>
     </section>
@@ -182,7 +182,7 @@
 import { ref } from 'vue'
 import Icon from './Icon.vue'
 
-const props = defineProps({
+defineProps({
   loading: {
     type: Boolean,
     default: false
@@ -219,317 +219,271 @@ function onSubmit() {
 .auth-shell {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-  background: var(--bg-canvas);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  background: var(--bg-surface);
 }
 
-/* Left Showcase */
-.auth-showcase {
+/* Left Warm Sunlit Editorial Gallery */
+.auth-gallery {
   position: relative;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 56px 64px;
-  background: linear-gradient(145deg, #fffaf8 0%, #f7f1ea 55%, #f3ece4 100%);
-  border-right: 1px solid var(--border-subtle);
+  padding: 48px 56px;
+  background:
+    radial-gradient(ellipse 75% 60% at 24% 18%, rgba(255, 255, 255, 0.72) 0%, transparent 70%),
+    linear-gradient(150deg, #f5f0e8 0%, #ede6db 100%);
+  border-right: 1px solid rgba(28, 24, 20, 0.08);
+  color: #1c1917;
 }
 
-.showcase-glow {
+.gallery-grain {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
+  inset: 0;
   pointer-events: none;
+  background-image:
+    linear-gradient(rgba(28, 24, 20, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 24, 20, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 25%, transparent 100%);
 }
 
-.showcase-glow-1 {
-  width: 360px;
-  height: 360px;
-  background: rgba(255, 36, 66, 0.12);
-  top: -80px;
-  left: -60px;
-}
-
-.showcase-glow-2 {
-  width: 320px;
-  height: 320px;
-  background: rgba(245, 158, 11, 0.11);
-  bottom: -90px;
-  right: -40px;
-}
-
-.showcase-inner {
+.gallery-inner {
   position: relative;
   z-index: 1;
-  max-width: 520px;
   width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
 }
 
-.brand-pill {
+.brand-bar {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 14px 6px 8px;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-xs);
-  margin-bottom: 28px;
+  margin-bottom: 34px;
 }
 
 .brand-mark {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: 7px;
   background: var(--brand);
-  color: #fff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 10px rgba(255, 36, 66, 0.28);
 }
 
-.brand-label {
-  font-size: 13px;
+.brand-name {
+  font-size: 16px;
   font-weight: 600;
-  color: var(--ink-primary);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
+  color: #1c1917;
 }
 
-.showcase-title {
-  font-size: 38px;
-  line-height: 1.24;
-  font-weight: 750;
-  letter-spacing: -0.02em;
-  color: var(--ink-primary);
-  margin-bottom: 18px;
+.brand-sep {
+  width: 1px;
+  height: 13px;
+  background: rgba(28, 24, 20, 0.16);
 }
 
-.title-accent {
-  color: var(--brand);
+.brand-caption {
+  font-size: 12.5px;
+  color: #78716c;
+  letter-spacing: 0.04em;
 }
 
-.showcase-desc {
-  font-size: 15px;
-  line-height: 1.75;
-  color: var(--ink-secondary);
-  margin-bottom: 36px;
+.gallery-headline-block {
+  margin-bottom: 30px;
 }
 
-/* Mockup Board */
-.preview-board {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: var(--shadow-md);
-  border-radius: var(--radius-xl);
-  padding: 20px;
-}
-
-.preview-note {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  margin-bottom: 18px;
-}
-
-.preview-cover {
-  width: 112px;
-  aspect-ratio: 3 / 4;
-  flex-shrink: 0;
-  border-radius: 12px;
-  background: linear-gradient(155deg, #ffe5d9 0%, #ffd6e0 55%, #fff0d9 100%);
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  border: 1px solid rgba(255, 36, 66, 0.12);
-}
-
-.cover-badge {
-  align-self: flex-start;
-  font-size: 10px;
+.gallery-title {
+  font-size: 36px;
+  line-height: 1.28;
   font-weight: 600;
-  color: var(--brand);
-  background: rgba(255, 255, 255, 0.92);
-  padding: 2px 7px;
-  border-radius: var(--radius-pill);
-}
-
-.cover-art {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.art-sun {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ff7a59, #ffb347);
-  opacity: 0.85;
-}
-
-.art-card-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.art-card-lines span {
-  display: block;
-  height: 6px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.85);
-}
-
-.art-card-lines span:last-child {
-  width: 68%;
-}
-
-.preview-meta {
-  flex: 1;
-  min-width: 0;
-}
-
-.preview-kicker {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--brand);
-  margin-bottom: 6px;
-}
-
-.preview-headline {
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--ink-primary);
-  margin-bottom: 10px;
-}
-
-.preview-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  letter-spacing: -0.025em;
+  color: #1c1917;
   margin-bottom: 12px;
 }
 
-.preview-tags span {
-  font-size: 11.5px;
-  color: #1d4ed8;
-  background: #eff6ff;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
+.gallery-subtitle {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #57534e;
+  max-width: 440px;
 }
 
-.preview-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+/* Staggered Masonry Editorial Showcase (No Text Overlap) */
+.editorial-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 30px;
 }
 
-.stat-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 11.5px;
-  color: var(--ink-secondary);
-  background: var(--bg-muted);
+.editorial-card {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(28, 24, 20, 0.08);
+  box-shadow: 0 2px 6px rgba(28, 24, 20, 0.04), 0 18px 40px -12px rgba(28, 24, 20, 0.14);
+}
+
+.card-front {
+  order: 1;
+}
+
+.card-back {
+  order: 2;
+  margin-top: 28px;
+}
+
+.card-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  overflow: hidden;
+  background: #e9e4dc;
+}
+
+.card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
   padding: 3px 8px;
-  border-radius: 6px;
-  font-variant-numeric: tabular-nums;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  color: #1c1917;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
-.pipeline-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 14px;
-  border-top: 1px dashed var(--border-default);
-  font-size: 12px;
-  color: var(--ink-muted);
-}
-
-.pipe-node {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-}
-
-.pipe-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--border-strong);
-}
-
-.pipe-node.done {
+.card-meta {
+  padding: 12px 14px 13px;
   color: var(--ink-primary);
 }
 
-.pipe-node.done .pipe-dot {
-  background: var(--success);
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #1c1917;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.pipe-node.active {
-  color: var(--brand);
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #85837d;
 }
 
-.pipe-node.active .pipe-dot {
-  background: var(--brand);
-  box-shadow: 0 0 0 3px var(--brand-soft);
+.card-likes {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
 }
 
-.pipe-arrow {
-  color: var(--ink-subtle);
+/* Editorial Bottom Pillars */
+.gallery-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(28, 24, 20, 0.1);
+}
+
+.pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.pillar-num {
   font-size: 11px;
+  font-weight: 600;
+  color: #a8a29e;
+  padding-top: 2px;
 }
 
-/* Right Auth Form */
-.auth-form-pane {
+.pillar strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1c1917;
+  margin-bottom: 2px;
+}
+
+.pillar span {
+  display: block;
+  font-size: 11.5px;
+  color: #78716c;
+  line-height: 1.45;
+}
+
+/* Right Clean Sign-In Pane */
+.auth-pane {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 32px;
+  padding: 48px 40px;
+  background: var(--bg-surface);
 }
 
-.auth-card {
+.auth-box {
   width: 100%;
-  max-width: 420px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  padding: 38px 36px;
-  box-shadow: var(--shadow-md);
+  max-width: 364px;
 }
 
 .mobile-brand {
   display: none;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 24px;
-  font-size: 14px;
-  font-weight: 650;
+  gap: 9px;
+  margin-bottom: 28px;
+}
+
+.mobile-brand-name {
+  font-size: 16px;
+  font-weight: 600;
   color: var(--ink-primary);
 }
 
 .auth-heading {
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 
 .auth-heading h2 {
-  font-size: 24px;
-  font-weight: 700;
+  font-size: 26px;
+  font-weight: 600;
   color: var(--ink-primary);
-  margin-bottom: 6px;
-  letter-spacing: -0.015em;
+  margin-bottom: 7px;
+  letter-spacing: -0.02em;
 }
 
 .auth-heading p {
   font-size: 13.5px;
   color: var(--ink-muted);
+  line-height: 1.6;
 }
 
 .mode-switch {
@@ -538,20 +492,20 @@ function onSubmit() {
   gap: 4px;
   padding: 4px;
   background: var(--bg-muted);
-  border-radius: 10px;
+  border-radius: 9px;
   margin-bottom: 24px;
 }
 
 .mode-tab {
   border: none;
   background: transparent;
-  padding: 8px 12px;
-  border-radius: 7px;
+  padding: 9px 12px;
+  border-radius: 6px;
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ink-secondary);
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .mode-tab.active {
@@ -570,9 +524,23 @@ function onSubmit() {
 .form-field label {
   display: block;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-secondary);
   margin-bottom: 7px;
+}
+
+.auth-input {
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 9px;
+}
+
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: var(--ink-primary);
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 .password-wrap {
@@ -580,7 +548,7 @@ function onSubmit() {
 }
 
 .password-input {
-  padding-right: 40px;
+  padding-right: 42px;
 }
 
 .password-toggle {
@@ -592,10 +560,9 @@ function onSubmit() {
   border: none;
   color: var(--ink-muted);
   cursor: pointer;
-  padding: 4px;
+  padding: 5px;
   display: inline-flex;
   border-radius: 6px;
-  transition: color 0.15s ease, background 0.15s ease;
 }
 
 .password-toggle:hover {
@@ -618,47 +585,52 @@ function onSubmit() {
 
 .submit-btn {
   width: 100%;
-  margin-top: 4px;
+  height: 46px;
+  margin-top: 6px;
+  border-radius: 9px;
+  font-size: 14.5px;
 }
 
 .btn-spinner {
   border-color: rgba(255, 255, 255, 0.35);
-  border-top-color: #fff;
+  border-top-color: #ffffff;
 }
 
 .auth-footnote {
-  margin-top: 24px;
+  margin-top: 30px;
   padding-top: 18px;
   border-top: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 11.5px;
+  text-align: center;
+  font-size: 12px;
   color: var(--ink-muted);
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1020px) {
   .auth-shell {
     grid-template-columns: 1fr;
+    background: var(--bg-canvas);
   }
 
-  .auth-showcase {
+  .auth-gallery {
     display: none;
+  }
+
+  .auth-pane {
+    background: var(--bg-canvas);
+    padding: 24px 16px;
+  }
+
+  .auth-box {
+    max-width: 404px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 34px 28px;
+    box-shadow: var(--shadow-md);
   }
 
   .mobile-brand {
     display: flex;
-  }
-}
-
-@media (max-width: 480px) {
-  .auth-form-pane {
-    padding: 20px 16px;
-  }
-
-  .auth-card {
-    padding: 28px 22px;
   }
 }
 </style>

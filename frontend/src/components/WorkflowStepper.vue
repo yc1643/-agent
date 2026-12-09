@@ -43,10 +43,10 @@ defineProps({
 
 const steps = [
   { id: 'topic', label: '输入主题' },
-  { id: 'select', label: '选择选题' },
-  { id: 'review', label: '审核文章' },
-  { id: 'visual', label: '生成配图' },
-  { id: 'done', label: '成片交付' }
+  { id: 'select', label: '选择标题' },
+  { id: 'review', label: '审阅正文' },
+  { id: 'visual', label: '制作配图' },
+  { id: 'done', label: '成稿预览' }
 ]
 </script>
 
@@ -100,15 +100,14 @@ const steps = [
 }
 
 .step-item.active .step-pill {
-  background: var(--brand-soft);
-  color: var(--brand);
-  font-weight: 600;
+  background: var(--obsidian);
+  color: var(--obsidian-ink);
+  font-weight: 500;
 }
 
 .step-item.active .step-badge {
-  background: var(--brand);
+  background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
-  box-shadow: 0 2px 6px rgba(255, 36, 66, 0.3);
 }
 
 .step-item.completed .step-pill {
@@ -121,8 +120,13 @@ const steps = [
 }
 
 .step-item.active.completed .step-pill {
-  background: var(--success-soft);
-  color: var(--success);
+  background: var(--obsidian);
+  color: var(--obsidian-ink);
+}
+
+.step-item.active.completed .step-badge {
+  background: var(--success);
+  color: #ffffff;
 }
 
 .step-connector {

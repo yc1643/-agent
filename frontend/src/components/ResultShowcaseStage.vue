@@ -6,14 +6,14 @@
         <div class="delivery-badges">
           <span class="done-badge">
             <Icon name="check-circle" :size="14" />
-            <span>笔记成片已就绪</span>
+            <span>创作完成</span>
           </span>
           <span class="summary-chip tabular-nums">约 {{ wordCount }} 字</span>
           <span v-if="validSlides.length > 0" class="summary-chip tabular-nums">
-            {{ validSlides.length }} 张 3:4 配图
+            {{ validSlides.length }} 张配图
           </span>
           <span v-if="visualPoints.length > 0" class="summary-chip tabular-nums">
-            {{ visualPoints.length }} 组视觉分镜
+            {{ visualPoints.length }} 组画面方案
           </span>
         </div>
         <p v-if="displayWarning" class="partial-warning">
@@ -40,7 +40,7 @@
             @click="showcaseMode = 'document'"
           >
             <Icon name="file-text" :size="14" />
-            <span>图文资产</span>
+            <span>文案与配图</span>
           </button>
         </div>
 
@@ -132,8 +132,8 @@
           <div class="xhs-author-row">
             <div class="xhs-avatar">{{ authorInitial }}</div>
             <div class="xhs-author-meta">
-              <span class="xhs-author-name">{{ username || '红书创作者' }}</span>
-              <span class="xhs-author-tag">AI 协作笔记预览</span>
+              <span class="xhs-author-name">{{ username || '创作者' }}</span>
+              <span class="xhs-author-tag">笔记发布预览</span>
             </div>
             <span class="xhs-follow-pill">关注</span>
           </div>
@@ -158,8 +158,8 @@
         <div class="surface-card assets-card">
           <div class="card-head">
             <div>
-              <h3>视觉配图与分镜对照</h3>
-              <p>每张 3:4 竖版配图均对应 AI 提取的视觉分镜提示词，缺失或不满意支持单张重画</p>
+              <h3>配图与画面说明</h3>
+              <p>每张 3:4 竖版配图均对应独立画面方案，缺失或不满意支持单张重画</p>
             </div>
             <span class="asset-count tabular-nums">{{ pairedVisuals.length }} 组</span>
           </div>
@@ -206,7 +206,7 @@
                 title="点击补画此配图"
                 @click.stop="requestRegenerate(item)"
               >
-                <Icon name="sparkles" :size="18" />
+                <Icon name="image" :size="18" />
                 <span>未生成</span>
                 <span class="missing-cta">点击补画</span>
               </button>
@@ -225,7 +225,7 @@
                       @click.stop="requestRegenerate(item)"
                     >
                       <span v-if="isRegenerating(item.slotIndex)" class="spinner mini-spinner"></span>
-                      <Icon v-else name="sparkles" :size="13" />
+                      <Icon v-else name="plus" :size="13" />
                       <span>{{ isRegenerating(item.slotIndex) ? '绘制中...' : '生成此图' }}</span>
                     </button>
 
@@ -245,11 +245,11 @@
                       v-if="item.prompt"
                       type="button"
                       class="mini-action"
-                      title="复制视觉描述"
+                      title="复制画面说明"
                       @click.stop="copyPrompt(item.prompt, item.slotIndex)"
                     >
                       <Icon :name="copiedPromptIdx === item.slotIndex ? 'check' : 'copy'" :size="13" />
-                      <span>{{ copiedPromptIdx === item.slotIndex ? '已复制' : '提示词' }}</span>
+                      <span>{{ copiedPromptIdx === item.slotIndex ? '已复制' : '复制说明' }}</span>
                     </button>
 
                     <a
@@ -299,7 +299,7 @@
                 :class="{ active: docFormat === 'raw' }"
                 @click="docFormat = 'raw'"
               >
-                Markdown 源码
+                纯文本
               </button>
             </div>
             <button class="btn btn-secondary btn-sm" @click="copyXhsNote">
@@ -347,7 +347,7 @@
                 :disabled="!item.prompt"
                 @click.stop="requestRegenerate(item)"
               >
-                <Icon name="sparkles" :size="13" />
+                <Icon name="plus" :size="13" />
                 <span>生成此图</span>
               </button>
             </div>
@@ -520,7 +520,7 @@ const displayWarning = computed(() => {
   if (props.workflowError) return props.workflowError
   const missingCount = props.visualPoints.length - validSlides.value.length
   if (props.visualPoints.length > 0 && missingCount > 0) {
-    return `有 ${missingCount} 张配图暂未生成，可在右侧对应分镜点击「生成此图」补画`
+    return `有 ${missingCount} 张配图暂未生成，可在右侧对应卡片点击「生成此图」补画`
   }
   return ''
 })
@@ -609,7 +609,7 @@ async function copyPrompt(prompt, slotIndex) {
   try {
     await navigator.clipboard.writeText(prompt)
     copiedPromptIdx.value = slotIndex
-    emit('notify', { text: '视觉提示词已复制', type: 'success' })
+    emit('notify', { text: '画面说明已复制', type: 'success' })
     setTimeout(() => {
       copiedPromptIdx.value = -1
     }, 1800)

@@ -1,81 +1,79 @@
 :root {
-  /* Warm Editorial Surface Palette */
-  --bg-canvas: #f6f4f0;
+  /* Bespoke Editorial Gallery Palette */
+  --bg-canvas: #f3f2ee;
   --bg-surface: #ffffff;
-  --bg-surface-warm: #fbfaf7;
-  --bg-muted: #f1eee8;
-  --bg-hover: #f7f4ee;
+  --bg-surface-warm: #faf9f6;
+  --bg-muted: #eeece7;
+  --bg-hover: #f5f4f0;
+
+  /* Deep Obsidian Luxury Accent (Structural High-End Feel) */
+  --obsidian: #151517;
+  --obsidian-hover: #26262a;
+  --obsidian-soft: #202024;
+  --obsidian-ink: #f6f5f2;
 
   /* Ink & Typography */
-  --ink-primary: #1c1917;
-  --ink-secondary: #57534e;
-  --ink-muted: #8a8279;
-  --ink-subtle: #a8a29e;
+  --ink-primary: #171719;
+  --ink-secondary: #52514d;
+  --ink-muted: #85837d;
+  --ink-subtle: #a9a7a0;
 
-  /* Borders */
-  --border-subtle: rgba(28, 25, 23, 0.08);
-  --border-default: rgba(28, 25, 23, 0.13);
-  --border-strong: rgba(28, 25, 23, 0.22);
+  /* Crisp Fine Borders */
+  --border-subtle: rgba(23, 23, 25, 0.075);
+  --border-default: rgba(23, 23, 25, 0.13);
+  --border-strong: rgba(23, 23, 25, 0.24);
 
-  /* Brand Accent - Xiaohongshu Coral Rose */
+  /* Brand Signature - Restrained Xiaohongshu Crimson */
   --brand: #ff2442;
-  --brand-hover: #e51c38;
-  --brand-active: #cc1530;
-  --brand-soft: #fff1f3;
-  --brand-soft-hover: #ffe4e8;
-  --brand-border: #ffccd5;
-  --brand-ring: rgba(255, 36, 66, 0.18);
+  --brand-hover: #e51b37;
+  --brand-active: #c8152e;
+  --brand-soft: #fff2f4;
+  --brand-soft-hover: #ffe5e9;
+  --brand-border: rgba(255, 36, 66, 0.24);
+  --brand-ring: rgba(23, 23, 25, 0.1);
 
-  /* Semantic Colors */
-  --success: #0d9468;
-  --success-hover: #0a7d57;
-  --success-soft: #ecfdf5;
-  --success-border: #a7f3d0;
+  /* Semantic Colors (Refined, Desaturated Luxury) */
+  --success: #12805c;
+  --success-hover: #0e6c4d;
+  --success-soft: #edf7f3;
+  --success-border: #bfe3d5;
 
-  --warning: #d97706;
-  --warning-soft: #fffbeb;
-  --warning-border: #fde68a;
+  --warning: #b56b00;
+  --warning-soft: #fdf7eb;
+  --warning-border: #f0d7a8;
 
-  --danger: #dc2626;
-  --danger-hover: #b91c1c;
+  --danger: #cc2b2b;
+  --danger-hover: #ae2121;
   --danger-soft: #fef2f2;
-  --danger-border: #fecaca;
+  --danger-border: #f4c7c7;
 
-  /* Telemetry / LangGraph Accent */
-  --telemetry: #4f46e5;
-  --telemetry-soft: #eef2ff;
-  --telemetry-border: #c7d2fe;
-
-  /* Terminal Surface (for Stream Logs) */
-  --term-bg: #12141a;
-  --term-surface: #1a1d26;
-  --term-border: rgba(255, 255, 255, 0.08);
-  --term-ink: #e2e8f0;
-  --term-muted: #8b95a5;
+  --telemetry: #334155;
+  --telemetry-soft: #f1f5f9;
+  --telemetry-border: #cbd5e1;
 
   /* Typography */
-  --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 
-  /* Radii */
+  /* Refined Architectural Radii */
   --radius-xs: 6px;
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
   --radius-pill: 9999px;
 
-  /* Shadows */
-  --shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.04);
-  --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.05), 0 1px 2px rgba(28, 25, 23, 0.03);
-  --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.07), 0 2px 6px rgba(28, 25, 23, 0.04);
-  --shadow-lg: 0 20px 48px rgba(28, 25, 23, 0.12), 0 4px 12px rgba(28, 25, 23, 0.05);
-  --shadow-brand: 0 6px 18px rgba(255, 36, 66, 0.24);
+  /* Multi-Layered Gallery Elevation */
+  --shadow-xs: 0 1px 2px rgba(20, 20, 22, 0.04);
+  --shadow-sm: 0 1px 2px rgba(20, 20, 22, 0.04), 0 6px 18px -6px rgba(20, 20, 22, 0.05);
+  --shadow-md: 0 2px 6px rgba(20, 20, 22, 0.04), 0 14px 36px -10px rgba(20, 20, 22, 0.09);
+  --shadow-lg: 0 8px 24px rgba(20, 20, 22, 0.08), 0 24px 56px -12px rgba(20, 20, 22, 0.16);
+  --shadow-brand: 0 1px 2px rgba(255, 36, 66, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 
   /* Layout Dimensions */
   --sidebar-width: 264px;
   --sidebar-collapsed: 64px;
-  --inspector-width: 344px;
+  --inspector-width: 340px;
   --topbar-height: 60px;
 
   /* Motion */

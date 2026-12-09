@@ -1,28 +1,26 @@
 <template>
   <div class="launchpad animate-in">
-    <div class="hero-block">
-      <div class="hero-eyebrow">
-        <Icon name="sparkles" :size="14" />
-        <span>LangGraph 小红书多节点创作引擎</span>
+    <header class="desk-header">
+      <div class="desk-meta">
+        <span class="meta-dot"></span>
+        <span>红书智创 · 创作工作台</span>
       </div>
-      <h1 class="hero-title">今天想创作什么主题的爆款笔记？</h1>
-      <p class="hero-subtitle">
-        输入一个主题方向，AI 将依次完成爆款选题策划、流式长文撰写与 3:4 氛围感配图制作，关键环节由你亲自拍板。
+      <h1 class="desk-title">今天想创作什么主题的笔记？</h1>
+      <p class="desk-subtitle">
+        输入一个方向，依次完成选题策划、正文润色与 3:4 竖版配图，每一步由你亲自定稿。
       </p>
-    </div>
+    </header>
 
-    <!-- Main Composer Box -->
-    <div class="composer-card surface-card">
-      <div class="composer-input-row">
-        <span class="composer-leading-icon">
-          <Icon name="wand" :size="19" />
-        </span>
+    <!-- Elevated Studio Command Composer -->
+    <section class="composer-shell">
+      <div class="composer-bar">
         <input
+          id="topic-direction-input"
           ref="inputRef"
           :value="modelValue"
           type="text"
           class="composer-input"
-          placeholder="输入内容方向，例如：AI效率工具、极简护肤、职场成长..."
+          placeholder="输入内容方向，例如：极简早晚护肤、秋冬通勤穿搭、职场沟通技巧..."
           maxlength="200"
           :disabled="loading"
           @input="$emit('update:modelValue', $event.target.value)"
@@ -34,19 +32,19 @@
           @click="handleSubmit"
         >
           <span v-if="loading" class="spinner spinner-sm btn-spinner"></span>
-          <span>{{ loading ? '构思中...' : '生成爆款选题' }}</span>
+          <span>{{ loading ? '构思中...' : '生成候选标题' }}</span>
           <Icon v-if="!loading" name="arrow-right" :size="15" />
         </button>
       </div>
 
-      <div class="composer-footer">
-        <span class="presets-label">热门赛道灵感：</span>
-        <div class="preset-chips">
+      <div class="composer-presets">
+        <span class="presets-label">灵感参考</span>
+        <div class="preset-list">
           <button
             v-for="preset in presets"
             :key="preset"
             type="button"
-            class="preset-chip"
+            class="preset-item"
             :disabled="loading"
             @click="applyPreset(preset)"
           >
@@ -54,21 +52,17 @@
           </button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- 4-Stage Pipeline Preview -->
-    <div class="capability-grid">
-      <div v-for="item in stages" :key="item.num" class="cap-card">
-        <div class="cap-top">
-          <span class="cap-num tabular-nums">{{ item.num }}</span>
-          <span class="cap-icon">
-            <Icon :name="item.icon" :size="16" />
-          </span>
-        </div>
-        <h3 class="cap-title">{{ item.title }}</h3>
-        <p class="cap-desc">{{ item.desc }}</p>
+    <!-- Bespoke Editorial Process Band -->
+    <section class="process-band">
+      <div v-for="(item, idx) in stages" :key="item.num" class="process-col">
+        <div class="process-num tabular-nums">{{ item.num }}</div>
+        <h3 class="process-title">{{ item.title }}</h3>
+        <p class="process-desc">{{ item.desc }}</p>
+        <span v-if="idx < stages.length - 1" class="process-line" aria-hidden="true"></span>
       </div>
-    </div>
+    </section>
   </div>
 </template>
 
@@ -91,38 +85,34 @@ const emit = defineEmits(['update:modelValue', 'start'])
 const inputRef = ref(null)
 
 const presets = [
-  'AI效率神器',
-  '打工人职场逆袭',
   '极简早晚护肤',
-  'Python自动化办公',
-  '副业自媒体起号',
-  '独居治愈好物'
+  '秋冬通勤穿搭',
+  '职场高效沟通',
+  '独居居家美学',
+  '自媒体涨粉干货',
+  '轻食减脂食谱'
 ]
 
 const stages = [
   {
     num: '01',
-    icon: 'sparkles',
-    title: '爆款选题策划',
-    desc: '按小红书流量密码生成 5 个高点击候选标题'
+    title: '挑选标题',
+    desc: '结合平台阅读偏好，一次给出 5 个高点击备选标题'
   },
   {
     num: '02',
-    icon: 'file-text',
-    title: '流式长文撰写',
-    desc: '逐字流式输出 800-1200 字结构化干货笔记'
+    title: '撰写正文',
+    desc: '生成节奏自然、结构清晰的千字图文笔记初稿'
   },
   {
     num: '03',
-    icon: 'edit',
-    title: '人工审校打磨',
-    desc: '支持输入具体意见驳回重写，直到完全满意'
+    title: '审阅润色',
+    desc: '提出具体修改建议反复打磨，确认后再进入配图'
   },
   {
     num: '04',
-    icon: 'image',
-    title: '3:4 氛围配图',
-    desc: '自动提炼 3 组视觉分镜并并行绘制封面与配图'
+    title: '定制配图',
+    desc: '按正文氛围提炼画面方案，生成 3:4 竖版封面与配图'
   }
 ]
 
@@ -141,84 +131,81 @@ function handleSubmit() {
 .launchpad {
   max-width: 820px;
   margin: 0 auto;
-  padding: 28px 0 16px;
+  padding: 52px 0 28px;
 }
 
-.hero-block {
-  text-align: center;
-  margin-bottom: 28px;
+.desk-header {
+  margin-bottom: 32px;
 }
 
-.hero-eyebrow {
+.desk-meta {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 13px;
-  border-radius: var(--radius-pill);
-  background: var(--brand-soft);
-  border: 1px solid var(--brand-border);
-  color: var(--brand);
-  font-size: 12.5px;
-  font-weight: 600;
-  margin-bottom: 16px;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
 }
 
-.hero-title {
-  font-size: 30px;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+.meta-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.desk-title {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--ink-primary);
-  line-height: 1.3;
+  line-height: 1.28;
   margin-bottom: 10px;
 }
 
-.hero-subtitle {
+.desk-subtitle {
   font-size: 14.5px;
   color: var(--ink-secondary);
-  max-width: 580px;
-  margin: 0 auto;
   line-height: 1.7;
 }
 
-/* Composer */
-.composer-card {
-  padding: 18px 20px;
-  margin-bottom: 28px;
+/* Signature Elevated Studio Composer */
+.composer-shell {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
+  padding: 16px 18px 18px;
   box-shadow: var(--shadow-md);
+  margin-bottom: 24px;
 }
 
-.composer-input-row {
+.composer-bar {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 6px 6px 14px;
+  padding: 6px 6px 6px 16px;
   background: var(--bg-surface-warm);
-  border: 1.5px solid var(--border-default);
-  border-radius: 14px;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 
-.composer-input-row:focus-within {
+.composer-bar:focus-within {
   background: var(--bg-surface);
-  border-color: var(--brand);
-  box-shadow: 0 0 0 4px var(--brand-ring);
-}
-
-.composer-leading-icon {
-  color: var(--brand);
-  display: inline-flex;
-  flex-shrink: 0;
+  border-color: var(--obsidian);
+  box-shadow: 0 0 0 3px var(--brand-ring);
 }
 
 .composer-input {
   flex: 1;
   min-width: 0;
+  height: 44px;
   border: none;
   background: transparent;
   font-size: 15px;
   color: var(--ink-primary);
-  padding: 8px 4px;
 }
 
 .composer-input:focus {
@@ -230,135 +217,129 @@ function handleSubmit() {
 }
 
 .composer-submit {
-  border-radius: 10px;
-  padding: 11px 20px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 9px;
   flex-shrink: 0;
+  font-size: 14px;
 }
 
 .btn-spinner {
   border-color: rgba(255, 255, 255, 0.35);
-  border-top-color: #fff;
+  border-top-color: #ffffff;
 }
 
-.composer-footer {
+.composer-presets {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--border-subtle);
+  gap: 10px;
+  margin-top: 16px;
+  padding: 14px 4px 0;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .presets-label {
   font-size: 12px;
-  color: var(--ink-muted);
   font-weight: 500;
+  color: var(--ink-muted);
 }
 
-.preset-chips {
+.preset-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 
-.preset-chip {
+.preset-item {
   border: 1px solid var(--border-subtle);
-  background: var(--bg-surface-warm);
+  background: var(--bg-surface);
   color: var(--ink-secondary);
   font-size: 12.5px;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: all 0.15s ease;
 }
 
-.preset-chip:hover:not(:disabled) {
-  border-color: var(--brand-border);
-  background: var(--brand-soft);
-  color: var(--brand);
-  transform: translateY(-1px);
+.preset-item:hover:not(:disabled) {
+  border-color: var(--obsidian);
+  background: var(--obsidian);
+  color: var(--obsidian-ink);
 }
 
-/* Capability Cards */
-.capability-grid {
+/* Bespoke Quiet Editorial Process Band */
+.process-band {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.cap-card {
+  gap: 20px;
+  padding: 24px 26px;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 16px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  border-radius: var(--radius-lg);
 }
 
-.cap-card:hover {
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-2px);
+.process-col {
+  position: relative;
+  padding-right: 14px;
 }
 
-.cap-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.cap-num {
-  font-size: 11.5px;
-  font-weight: 700;
+.process-num {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: var(--ink-subtle);
+  margin-bottom: 10px;
 }
 
-.cap-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--brand-soft);
-  color: var(--brand);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cap-title {
-  font-size: 14px;
-  font-weight: 650;
+.process-title {
+  font-size: 14.5px;
+  font-weight: 600;
   color: var(--ink-primary);
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
-.cap-desc {
+.process-desc {
   font-size: 12.5px;
   color: var(--ink-muted);
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
-@media (max-width: 780px) {
-  .hero-title {
-    font-size: 24px;
+.process-line {
+  position: absolute;
+  right: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--border-subtle);
+}
+
+@media (max-width: 760px) {
+  .launchpad {
+    padding-top: 20px;
   }
 
-  .composer-input-row {
+  .desk-title {
+    font-size: 25px;
+  }
+
+  .composer-bar {
     flex-direction: column;
     align-items: stretch;
-    padding: 12px;
-  }
-
-  .composer-leading-icon {
-    display: none;
+    padding: 10px;
   }
 
   .composer-submit {
     width: 100%;
   }
 
-  .capability-grid {
+  .process-band {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 20px;
+  }
+
+  .process-line {
+    display: none;
   }
 }
 </style>

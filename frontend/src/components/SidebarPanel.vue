@@ -3,12 +3,10 @@
     <!-- Brand & Collapse Header -->
     <div class="sidebar-top">
       <div v-if="open" class="brand-lockup" @click="$emit('new-workflow')">
-        <span class="brand-icon">
-          <Icon name="sparkles" :size="15" />
-        </span>
+        <span class="brand-icon">红</span>
         <div class="brand-text">
           <span class="brand-name">红书智创</span>
-          <span class="brand-sub">AI 内容运营助手</span>
+          <span class="brand-sub">内容创作台</span>
         </div>
       </div>
       <button
@@ -39,9 +37,9 @@
     <!-- Expanded Sidebar Content -->
     <template v-else>
       <div class="sidebar-actions">
-        <button class="btn btn-primary new-btn" @click="$emit('new-workflow')">
-          <Icon name="plus" :size="16" />
-          <span>新建内容创作</span>
+        <button class="btn btn-dark new-btn" @click="$emit('new-workflow')">
+          <Icon name="plus" :size="15" />
+          <span>新建笔记</span>
         </button>
 
         <div class="search-wrap">
@@ -134,7 +132,7 @@
           <div class="user-avatar">{{ userInitial }}</div>
           <div class="user-meta">
             <div class="user-name">{{ username || '创作者' }}</div>
-            <div class="user-role">已连接工作流引擎</div>
+            <div class="user-role">个人创作空间</div>
           </div>
         </div>
         <div class="footer-btns">
@@ -222,12 +220,12 @@ const filteredThreads = computed(() => {
 function formatStatus(status, isCompleted) {
   if (isCompleted || status === 'completed') return '已完成'
   const map = {
-    started: '已启动',
-    initialized: '初始化',
-    topics_generated: '待选选题',
-    draft_generated: '待审稿',
+    started: '准备中',
+    initialized: '准备中',
+    topics_generated: '待选标题',
+    draft_generated: '待定稿',
     visuals_extracted: '配图中',
-    error: '异常'
+    error: '待处理'
   }
   return map[status] || status || '进行中'
 }
@@ -291,15 +289,16 @@ function formatShortTime(isoStr) {
 }
 
 .brand-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
   background: var(--brand);
   color: #fff;
+  font-size: 14px;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 10px rgba(255, 36, 66, 0.24);
   flex-shrink: 0;
 }
 
@@ -367,23 +366,21 @@ function formatShortTime(isoStr) {
 }
 
 .rail-cta {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
   border: none;
-  background: var(--brand);
-  color: #fff;
+  background: var(--obsidian);
+  color: var(--obsidian-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(255, 36, 66, 0.26);
-  transition: transform 0.16s ease, background 0.16s ease;
+  transition: background 0.16s ease;
 }
 
 .rail-cta:hover {
-  background: var(--brand-hover);
-  transform: translateY(-1px);
+  background: var(--obsidian-hover);
 }
 
 .rail-divider {
@@ -568,8 +565,8 @@ function formatShortTime(isoStr) {
 
 .thread-card.active {
   background: var(--bg-surface);
-  border-color: var(--brand-border);
-  box-shadow: 0 2px 10px rgba(255, 36, 66, 0.08);
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-xs);
 }
 
 .thread-card.active::before {
@@ -578,9 +575,9 @@ function formatShortTime(isoStr) {
   left: 0;
   top: 10px;
   bottom: 10px;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: var(--brand);
+  width: 2.5px;
+  border-radius: 0 2px 2px 0;
+  background: var(--obsidian);
 }
 
 .thread-row {
@@ -705,13 +702,13 @@ function formatShortTime(isoStr) {
 }
 
 .user-avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #ff2442, #ff6b6b);
-  color: #fff;
-  font-size: 13.5px;
-  font-weight: 700;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--obsidian);
+  color: var(--obsidian-ink);
+  font-size: 13px;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;

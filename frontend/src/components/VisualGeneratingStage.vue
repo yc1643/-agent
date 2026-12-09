@@ -3,10 +3,10 @@
     <header class="visual-header">
       <div class="live-badge">
         <span class="pulse-dot"></span>
-        <span>AI 视觉工坊运转中</span>
+        <span>正在制作配图</span>
       </div>
-      <h2>正在提炼视觉分镜并绘制 3:4 竖版配图</h2>
-      <p>千问图像模型正在并行渲染高质感小红书配图，通常需要 30 ~ 90 秒，请耐心等待成片</p>
+      <h2>正在整理配图画面并绘制 3:4 竖版图片</h2>
+      <p>系统正在按正文风格绘制封面与正文配图，通常需要 30～90 秒，请稍候</p>
 
       <div class="substeps">
         <div class="substep" :class="visualPoints.length > 0 ? 'done' : 'active'">
@@ -14,7 +14,7 @@
             <Icon v-if="visualPoints.length > 0" name="check" :size="12" :stroke-width="2.6" />
             <span v-else class="spinner spinner-sm"></span>
           </span>
-          <span>1. 提取文章视觉分镜</span>
+          <span>1. 整理配图画面</span>
         </div>
         <span class="substep-line" :class="{ filled: visualPoints.length > 0 }"></span>
         <div class="substep" :class="visualPoints.length > 0 ? 'active' : 'pending'">
@@ -22,7 +22,7 @@
             <span v-if="visualPoints.length > 0" class="spinner spinner-sm"></span>
             <Icon v-else name="image" :size="13" />
           </span>
-          <span>2. 并行绘制 3:4 小红书配图</span>
+          <span>2. 绘制 3:4 竖版配图</span>
         </div>
       </div>
     </header>
@@ -47,7 +47,7 @@
         <div class="frame-caption">
           <div class="frame-label">
             <span class="frame-index tabular-nums">0{{ idx + 1 }}</span>
-            <span>{{ idx === 0 ? '封面视觉分镜' : `正文配图分镜 ${idx + 1}` }}</span>
+            <span>{{ idx === 0 ? '封面画面构想' : `正文配图 ${idx + 1}` }}</span>
           </div>
           <p class="frame-desc">{{ slot.prompt }}</p>
         </div>

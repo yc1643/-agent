@@ -6,11 +6,11 @@
         <div class="toolbar-left">
           <span v-if="loading" class="status-badge live">
             <span class="pulse-dot"></span>
-            <span>AI 实时撰稿中</span>
+            <span>正文撰写中</span>
           </span>
           <span v-else class="status-badge ready">
             <Icon name="edit" :size="12" />
-            <span>待人工审校</span>
+            <span>待确认定稿</span>
           </span>
 
           <span v-if="revisionCount > 0" class="revision-pill tabular-nums">
@@ -38,7 +38,7 @@
               :class="{ active: viewMode === 'raw' }"
               @click="viewMode = 'raw'"
             >
-              Markdown
+              纯文本
             </button>
           </div>
 
@@ -59,8 +59,8 @@
         <div class="writing-orb">
           <span class="spinner"></span>
         </div>
-        <h3>AI 正在围绕选题构思爆款笔记...</h3>
-        <p>采用小红书高互动结构：抓人开头 → 实操干货 → 情绪共鸣与互动结尾</p>
+        <h3>正在根据所选标题撰写正文...</h3>
+        <p>将按自然易读的小红书图文结构整理开头、核心干货与互动收尾</p>
       </div>
 
       <!-- Article Stream / Rendered Body -->
@@ -77,13 +77,13 @@
     <section class="decision-card surface-card">
       <div class="decision-header">
         <div class="decision-title-group">
-          <h3>人工审校与修订指令</h3>
-          <p>觉得满意可直接通过并自动绘制 3 张配图；若需调整，填写修改建议即可流式重写</p>
+          <h3>内容审阅与修改建议</h3>
+          <p>确认无误后可直接进入配图制作；如需调整，填写意见即可重新润色</p>
         </div>
       </div>
 
       <div class="quick-chips">
-        <span class="chips-label">快捷修改建议：</span>
+        <span class="chips-label">常用修改方向：</span>
         <button
           v-for="chip in quickFeedbacks"
           :key="chip"
@@ -112,17 +112,17 @@
           @click="$emit('reject')"
         >
           <Icon name="rotate-ccw" :size="15" />
-          <span>{{ feedback.trim() ? '按意见驳回重写' : '驳回重新生成' }}</span>
+          <span>{{ feedback.trim() ? '按建议重写' : '换一版重写' }}</span>
         </button>
 
         <button
           type="button"
-          class="btn btn-success btn-lg"
+          class="btn btn-primary btn-lg"
           :disabled="loading || !articleContent"
           @click="$emit('approve')"
         >
           <Icon name="check-circle" :size="16" />
-          <span>审稿通过 · 生成 3:4 配图</span>
+          <span>确认定稿，开始配图</span>
           <Icon name="arrow-right" :size="15" />
         </button>
       </div>
@@ -336,8 +336,8 @@ async function copyArticle() {
 }
 
 .paper-body {
-  padding: 24px 28px;
-  max-height: clamp(280px, 46vh, 440px);
+  padding: 28px 34px;
+  max-height: clamp(280px, 46vh, 450px);
   overflow-y: auto;
 }
 
